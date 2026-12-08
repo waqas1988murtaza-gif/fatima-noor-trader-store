@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fatima Noor Traders — Online Store</title>
+<meta name="description" content="Shop Fatima Noor Traders products online. Order easily on WhatsApp: 03212151336.">
+<style>
+:root{
+  --ink:#14201c; --muted:#5b6b64; --brand:#0b6e4f; --brand-dark:#084c36;
+  --accent:#f2a81d; --bg:#f6f8f7; --card:#ffffff; --line:#e2eae6;
+  --radius:16px; --shadow:0 8px 28px rgba(8,60,44,.10);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+img{max-width:100%}
+button{font:inherit;cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+
+/* Header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.logo-badge{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.logo b{display:block;font-size:18px;line-height:1.15;white-space:nowrap}
+.logo small{display:block;color:var(--muted);font-size:12px;white-space:nowrap}
+.header-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+.wa-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;color:var(--brand-dark);background:#e7f4ee;border:1px solid #cfe8db;padding:9px 14px;border-radius:999px;font-size:14px;white-space:nowrap}
+.lang-select{border:1px solid #cfe8db;background:#e7f4ee;color:var(--brand-dark);font-weight:800;border-radius:999px;padding:9px 10px;font-size:13px}
+.cart-btn{position:relative;border:0;background:var(--brand);color:#fff;font-weight:700;padding:10px 16px;border-radius:999px;font-size:14px}
+.cart-btn:hover{background:var(--brand-dark)}
+.cart-count{position:absolute;top:-7px;right:-7px;background:var(--accent);color:#231a02;font-size:12px;font-weight:800;min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+
+/* Hero */
+.hero{background:linear-gradient(120deg,#073d2b 0%,#0b6e4f 58%,#12805c 100%);color:#fff;padding:44px 0 38px}
+.hero h1{margin:0 0 10px;font-size:clamp(28px,5.4vw,46px);line-height:1.12;letter-spacing:-.5px}
+.hero p{margin:0 0 20px;color:#d9efe5;font-size:clamp(15px,2.4vw,18px);max-width:640px;line-height:1.55}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:800;text-decoration:none;font-size:15px}
+.btn-accent{background:var(--accent);color:#231a02}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero-stats span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600}
+
+/* Toolbar */
+.toolbar{padding:22px 0 6px}
+.search-row{display:grid;grid-template-columns:1fr;gap:10px}
+.search-box{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 16px;box-shadow:0 2px 10px rgba(8,60,44,.05)}
+.search-box svg{flex:0 0 auto;color:var(--muted)}
+.search-box input{border:0;outline:0;width:100%;padding:14px 0;font:inherit;font-size:15px;background:transparent;color:var(--ink)}
+.selects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.selects label{font-size:12px;font-weight:700;color:var(--muted);display:block;margin:0 0 5px 4px;text-transform:uppercase;letter-spacing:.05em}
+.selects select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:14px;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 15px;border-radius:999px;font-weight:650;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-line{color:var(--muted);font-size:14px;margin:8px 2px 0}
+
+/* Product grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:16px 0 44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .18s,transform .18s}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.card-img{border:0;padding:0;background:#eef3f1;aspect-ratio:1/1;display:block;width:100%}
+.card-img img{width:100%;height:100%;object-fit:cover;display:block}
+.card-body{padding:12px 13px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.shop-tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.03em;padding:4px 9px;border-radius:999px;background:#e7f4ee;color:var(--brand-dark)}
+.shop-tag.ans{background:#fdf1d7;color:#7a5200}
+.card h3{margin:0;font-size:14px;line-height:1.4;font-weight:650;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:58px}
+.meta{font-size:12px;color:var(--muted);min-height:15px}
+.price-row{margin-top:auto;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price{font-size:19px;font-weight:850;color:var(--brand-dark)}
+.price small{font-size:12px;font-weight:700;color:var(--muted)}
+.card-actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:4px}
+.add-btn{border:0;background:var(--brand);color:#fff;font-weight:800;border-radius:11px;padding:11px 10px;font-size:14px}
+.add-btn:hover{background:var(--brand-dark)}
+.detail-btn{border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;border-radius:11px;padding:11px 13px;font-size:14px}
+.empty{grid-column:1/-1;text-align:center;padding:54px 16px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+
+/* Info + footer */
+.info{background:#fff;border-top:1px solid var(--line);padding:36px 0}
+.info-grid{display:grid;gap:16px}
+.info-card{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--bg)}
+.info-card h2{margin:0 0 8px;font-size:18px}
+.info-card p{margin:0;color:var(--muted);line-height:1.6;font-size:15px}
+footer{background:#073d2b;color:#cfe8db;padding:30px 0 96px}
+footer .wrap{display:grid;gap:8px}
+footer b{color:#fff;font-size:18px}
+footer a{color:#ffd97a;font-weight:700;text-decoration:none}
+
+/* Floating WhatsApp */
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:45;display:inline-flex;align-items:center;gap:8px;background:#22c15e;color:#fff;text-decoration:none;font-weight:850;padding:13px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.25);font-size:15px}
+
+
+/* Store assistant */
+.assistant-btn{position:fixed;right:16px;bottom:16px;z-index:46;border:0;display:inline-flex;align-items:center;gap:8px;background:#22c15e;color:#fff;font-weight:850;padding:13px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.25);font-size:15px}
+.assistant-panel{position:fixed;right:16px;bottom:76px;z-index:47;width:min(380px,calc(100% - 32px));height:min(560px,calc(100dvh - 100px));background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden}
+.assistant-panel.open{display:flex}
+.assistant-head{background:linear-gradient(120deg,#073d2b,#0b6e4f);color:#fff;padding:16px 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.assistant-head b{display:block;font-size:17px}
+.assistant-head small{display:block;color:#d9efe5;margin-top:3px;line-height:1.4}
+.assistant-close{border:0;background:rgba(255,255,255,.16);color:#fff;width:34px;height:34px;border-radius:999px;font-size:19px;font-weight:800;flex:0 0 auto}
+.assistant-messages{flex:1;overflow:auto;padding:16px;background:#f6f8f7;display:flex;flex-direction:column;gap:10px}
+.bot-msg,.user-msg{max-width:88%;padding:11px 13px;border-radius:16px;line-height:1.5;font-size:14px;white-space:pre-line}
+.bot-msg{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.user-msg{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:5px}
+.bot-product{border-top:1px solid var(--line);padding-top:9px;margin-top:9px}
+.bot-product b{display:block;line-height:1.4}
+.bot-product span{color:var(--brand-dark);font-weight:850}
+.bot-add{margin-top:7px;border:0;background:var(--brand);color:#fff;font-weight:800;border-radius:9px;padding:8px 11px}
+.assistant-quick{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--line);background:#fff}
+.assistant-quick button,.assistant-quick a{border:1px solid #cfe8db;background:#e7f4ee;color:var(--brand-dark);border-radius:999px;padding:7px 10px;font-size:12px;font-weight:800;text-decoration:none}
+.assistant-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
+.assistant-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:11px 14px;font:inherit;font-size:14px}
+.assistant-form button{border:0;background:var(--brand);color:#fff;font-weight:850;border-radius:999px;padding:11px 16px}
+@media (max-width:520px){.assistant-panel{right:10px;bottom:72px;width:calc(100% - 20px)}.assistant-btn{right:12px;bottom:12px}}
+
+/* Modal + drawer */
+.overlay{position:fixed;inset:0;background:rgba(7,32,24,.55);z-index:60;display:none}
+.overlay.open{display:block}
+.modal{position:fixed;z-index:61;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,calc(100% - 24px));max-height:calc(100dvh - 32px);overflow:auto;background:#fff;border-radius:20px;display:none;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal.open{display:block}
+.modal-in{display:grid}
+.modal-img{background:#eef3f1;aspect-ratio:1/1}
+.modal-img img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-body{padding:22px}
+.modal-body h2{margin:10px 0 8px;font-size:21px;line-height:1.35}
+.modal-body .price{font-size:27px}
+.modal-note{color:var(--muted);line-height:1.6;font-size:14px}
+.qty-row{display:flex;align-items:center;gap:12px;margin:18px 0}
+.qty-ctrl{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.qty-ctrl button{width:40px;height:42px;border:0;background:#fff;font-size:19px;font-weight:800}
+.qty-ctrl output{min-width:38px;text-align:center;font-weight:850}
+.close-x{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:999px;border:0;background:rgba(255,255,255,.94);font-size:20px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.drawer{position:fixed;z-index:61;top:0;right:0;height:100dvh;width:min(430px,100%);background:#fff;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-16px 0 44px rgba(0,0,0,.22)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer-head h2{margin:0;font-size:20px}
+.drawer-body{overflow:auto;padding:16px 20px;flex:1}
+.cart-item{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.cart-item img{width:64px;height:64px;object-fit:cover;border-radius:11px;background:#eef3f1}
+.cart-item h4{margin:0 0 4px;font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cart-item .shop-tag{font-size:10px;padding:3px 7px}
+.cart-line{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.cart-line .qty-ctrl button{width:32px;height:34px}
+.cart-line .qty-ctrl output{min-width:30px}
+.line-total{margin-left:auto;font-weight:850;color:var(--brand-dark)}
+.remove-btn{border:0;background:none;color:#b3261e;font-weight:750;padding:4px 0;font-size:13px}
+.subtotal{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;font-size:17px}
+.subtotal b{font-size:22px;color:var(--brand-dark)}
+.checkout{border-top:1px solid var(--line);padding-top:16px;margin-top:12px;display:grid;gap:11px}
+.checkout h3{margin:0;font-size:16px}
+.field label{display:block;font-size:13px;font-weight:750;margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px 13px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.field textarea{resize:vertical;min-height:74px}
+.form-error{display:none;background:#fdecea;color:#8c1d18;border:1px solid #f5c6c2;border-radius:11px;padding:11px 13px;font-size:14px;line-height:1.45}
+.form-error.show{display:block}
+.wa-order{width:100%;border:0;background:#22c15e;color:#fff;font-weight:900;font-size:16px;border-radius:13px;padding:15px}
+.wa-order:disabled{background:#b9c9c1;cursor:not-allowed}
+.drawer-note{color:var(--muted);font-size:13px;line-height:1.55;margin:0}
+.cart-empty{text-align:center;color:var(--muted);padding:42px 10px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,16px);z-index:70;background:#14201c;color:#fff;padding:12px 18px;border-radius:999px;font-weight:750;font-size:14px;opacity:0;pointer-events:none;transition:.22s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:640px){
+  .search-row{grid-template-columns:1fr 340px;align-items:end}
+  .grid{grid-template-columns:repeat(3,1fr);gap:18px}
+  .info-grid{grid-template-columns:repeat(3,1fr)}
+  .modal-in{grid-template-columns:1fr 1fr}
+  .modal-img{aspect-ratio:auto;min-height:420px}
+}
+@media (min-width:980px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .hero{padding:58px 0 48px}
+}
+@media (max-width:520px){
+  .logo small{display:none}
+  .logo b{font-size:14px;white-space:normal}
+  .wa-link{padding:9px 11px}
+  .wa-link .wa-num{display:none}
+  .wa-link span:last-child{display:none}
+  .cart-btn{padding:10px 13px}
+  .card h3{font-size:13px;min-height:55px}
+  .price{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="Fatima Noor Traders home">
+      <span class="logo-badge" aria-hidden="true">FN</span>
+      <span><b>Fatima Noor Traders</b><small>Fatima Noor Traders</small></span>
+    </a>
+    <div class="header-actions">
+      <select class="lang-select" id="languageSelect" aria-label="Language / Zuban">
+        <option value="en">English</option>
+        <option value="ur">Roman Urdu</option>
+      </select>
+      <a class="wa-link" href="https://wa.me/923212151336" target="_blank" rel="noopener" aria-label="Chat on WhatsApp 03212151336">
+        <span aria-hidden="true">&#128172;</span><span class="wa-num">03212151336</span><span>WhatsApp</span>
+      </a>
+      <button class="cart-btn" id="openCart" type="button" aria-haspopup="dialog">
+        <span id="cartLabel">Cart</span> <span class="cart-count" id="cartCount" aria-label="items in cart">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1 id="heroTitle">Everyday essentials, all in one place.</h1>
+      <p id="heroText">Shop products from Fatima Noor Traders. Add items to your cart and send your order directly through WhatsApp. Order, payment, and delivery details will be confirmed on WhatsApp.</p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" id="shopProductsBtn" href="#products">Shop Products</a>
+        <a class="btn btn-ghost" href="https://wa.me/923212151336" target="_blank" rel="noopener">WhatsApp: 03212151336</a>
+      </div>
+      <div class="hero-stats" aria-label="Store summary">
+        <span id="productCountChip">61 products</span><span id="waOrderingChip">WhatsApp ordering</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="toolbar wrap" id="products" aria-label="Product filters">
+    <div class="search-row">
+      <div class="search-box">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="search" type="search" placeholder="Search products… (e.g. camera, massager, cover)" aria-label="Search products" autocomplete="off">
+      </div>
+      <div class="selects">
+        <div>
+          <label for="sortBy" id="sortLabel">Sort</label>
+          <select id="sortBy">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+            <option value="name-desc">Name: Z to A</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <nav class="chips" id="categoryChips" aria-label="Categories"></nav>
+    <p class="result-line" id="resultLine" role="status"></p>
+  </section>
+
+  <section class="wrap" aria-label="Products">
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="info">
+    <div class="wrap info-grid">
+      <article class="info-card">
+        <h2 id="howOrderTitle">How to Order</h2>
+        <p id="howOrderText">Add your selected products to the cart, enter your name, phone number, city, and address, then select “Send Order via WhatsApp.” Your order will be sent to us on WhatsApp.</p>
+      </article>
+      <article class="info-card">
+        <h2 id="paymentTitle">Payment and Delivery</h2>
+        <p id="paymentText">Order, payment, and delivery details will be confirmed on WhatsApp to avoid any confusion.</p><div class="pay-methods"><span>COD</span><span>Bank Transfer</span><span>Easypaisa</span><span>JazzCash</span></div>
+      </article>
+      <article class="info-card">
+        <h2 id="questionsTitle">Questions?</h2>
+        <p id="questionsText">For questions about any product, contact us on WhatsApp: <a href="https://wa.me/923212151336" target="_blank" rel="noopener"><b>03212151336</b></a></p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Fatima Noor Traders</b>
+    <span id="footerOrder">Fatima Noor Traders products — order on WhatsApp: <a href="https://wa.me/923212151336" target="_blank" rel="noopener">03212151336</a></span>
+    <span id="footerNote">Order, payment, and delivery details will be confirmed on WhatsApp.</span>
+  </div>
+</footer>
+
+<button class="assistant-btn" id="assistantBtn" type="button" aria-haspopup="dialog" aria-expanded="false">
+  <span aria-hidden="true">&#128172;</span> <span id="assistantBtnLabel">Ask Assistant</span>
+</button>
+
+<section class="assistant-panel" id="assistantPanel" role="dialog" aria-label="Store Assistant" hidden>
+  <div class="assistant-head">
+    <div><b id="assistantTitle">Store Assistant</b><small id="assistantSubtitle">Product help, prices, and ordering guidance</small></div>
+    <button class="assistant-close" id="assistantClose" type="button" aria-label="Close assistant">&times;</button>
+  </div>
+  <div class="assistant-messages" id="assistantMessages" aria-live="polite"></div>
+  <div class="assistant-quick">
+    <button type="button" data-bot-question="How do I order?">How to order</button>
+    <button type="button" data-bot-question="What are the delivery and payment details?">Delivery &amp; payment</button>
+    <button type="button" data-bot-question="Show products under PKR 1000">Under PKR 1,000</button>
+    <a href="https://wa.me/923212151336" target="_blank" rel="noopener">WhatsApp us</a>
+  </div>
+  <form class="assistant-form" id="assistantForm">
+    <input id="assistantInput" type="text" placeholder="Ask about a product or price..." aria-label="Ask the store assistant" autocomplete="off">
+    <button type="submit" id="assistantSend">Send</button>
+  </form>
+</section>
+
+<div class="overlay" id="overlay"></div>
+
+<section class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <button class="close-x" id="closeModal" type="button" aria-label="Close product details">&times;</button>
+  <div class="modal-in">
+    <div class="modal-img"><img id="modalImg" alt=""></div>
+    <div class="modal-body">
+      <span class="shop-tag" id="modalShop"></span>
+      <h2 id="modalTitle"></h2>
+      <p class="meta" id="modalMeta"></p>
+      <p class="price"><small>PKR</small> <span id="modalPrice"></span></p>
+      <div class="qty-row">
+        <span id="modalQtyLabel"><b id="quantityLabel">Quantity</b></span>
+        <span class="qty-ctrl" role="group" aria-labelledby="modalQtyLabel">
+          <button type="button" id="modalMinus" aria-label="Decrease quantity">−</button>
+          <output id="modalQty" aria-live="polite">1</output>
+          <button type="button" id="modalPlus" aria-label="Increase quantity">+</button>
+        </span>
+      </div>
+      <button class="add-btn" id="modalAdd" type="button" style="width:100%;padding:14px">Add to Cart</button>
+      <p class="modal-note" id="modalNote">Order, payment, and delivery details will be confirmed on WhatsApp.</p>
+      <p class="modal-note"><a id="modalDaraz" href="#" target="_blank" rel="noopener">View this product on Daraz</a></p>
+      <section class="review-box" aria-labelledby="reviewsTitle">
+        <h3 id="reviewsTitle">Customer Reviews</h3>
+        <div id="reviewSummary" class="meta"></div>
+        <div id="reviewList"></div>
+        <form class="review-form" id="reviewForm">
+          <b id="writeReviewTitle">Write a review</b>
+          <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Star rating">
+            <button type="button" data-star="1" aria-label="1 star">★</button><button type="button" data-star="2" aria-label="2 stars">★</button><button type="button" data-star="3" aria-label="3 stars">★</button><button type="button" data-star="4" aria-label="4 stars">★</button><button type="button" data-star="5" aria-label="5 stars">★</button>
+          </div>
+          <input id="reviewName" type="text" maxlength="50" placeholder="Your name" autocomplete="name" required>
+          <textarea id="reviewComment" maxlength="500" rows="3" placeholder="Product kaisa tha? Acha ya bura, apna review likhein..." required></textarea>
+          <button class="review-submit" id="reviewSubmit" type="submit">Submit Review</button>
+          <p class="form-error" id="reviewError" role="alert"></p>
+        </form>
+      </section>
+    </div>
+  </div>
+</section>
+
+<aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="drawer-head">
+    <h2 id="cartTitle">Your Cart</h2>
+    <button class="close-x" id="closeCart" type="button" aria-label="Close cart" style="position:static;box-shadow:none;border:1px solid var(--line)">&times;</button>
+  </div>
+  <div class="drawer-body">
+    <div id="cartItems"></div>
+    <div class="subtotal" id="subtotalRow" hidden><span id="subtotalLabel">Subtotal</span><b id="subtotal">PKR 0</b></div>
+    <form class="checkout" id="checkoutForm" novalidate>
+      <h3 id="orderDetailsTitle">Order details</h3>
+      <div class="field">
+        <label for="custName">Full Name *</label>
+        <input id="custName" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="custPhone">Phone / WhatsApp number *</label>
+        <input id="custPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="03xx-xxxxxxx" required>
+      </div>
+      <div class="field">
+        <label for="custCity">City *</label>
+        <input id="custCity" name="city" type="text" autocomplete="address-level2" required>
+      </div>
+      <div class="field">
+        <label for="custAddress">Complete Address *</label>
+        <textarea id="custAddress" name="address" autocomplete="street-address" required></textarea>
+      </div>
+      <div class="field">
+        <label for="paymentMethod" id="paymentMethodLabel">Payment Method *</label>
+        <select id="paymentMethod" required>
+          <option value="">Select payment method</option>
+          <option value="COD (Cash on Delivery)">COD (Cash on Delivery)</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+          <option value="Easypaisa">Easypaisa</option>
+          <option value="JazzCash">JazzCash</option>
+        </select>
+      </div>
+      <p class="form-error" id="formError" role="alert"></p>
+      <button class="wa-order" id="waOrder" type="submit">Send Order via WhatsApp</button>
+      <p class="drawer-note" id="drawerNote">WhatsApp will open with your cart and details pre-filled. Simply press Send. Order, payment, and delivery details will be confirmed on WhatsApp.</p>
+    </form>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const WHATSAPP_NUMBER = "923212151336";
+const PRODUCTS = [{"id":"507479326","shop":"Fatima Noor traders","title":"Foot Massager Roller - Purple Dual Foot Massage Roller for Relief from Tired Feet, Pain and Plantar Fasciitis - Deep Tissue Foot Massager for Home, Office, Travel","price":1899,"url":"https://www.daraz.pk/products/-i507479326.html","image":"https://img.drz.lazcdn.com/g/kf/Sfb468b79c56b4bd4aeea41643f130e62E.jpg_720x720q80.jpg","category":"Health & Wellness","sold":"29 sold","ratings":"8"},{"id":"479547511","shop":"Fatima Noor traders","title":"10 KG Weight Capacity, Imported Electronic Digital Kitchen Scale, Digital Weight Machine, Digital Electronic Kitchen Scale Weighing Machine , Kitchen Weight Machine, Digital Scale, SF-400 Electronic Kitchen Scale 10kg","price":1750,"url":"https://www.daraz.pk/products/10kg-sf-11-i479547511.html","image":"https://img.drz.lazcdn.com/static/pk/p/538776fa1cdc185331db2f6b0e32696e.jpg_720x720q80.jpg","category":"Kitchen & Dining","sold":"","ratings":""},{"id":"507450708","shop":"Fatima Noor traders","title":"M10 Earbuds 3500 Mah Original, M10 Earbuds 3500 Mah waterproof,Wireless Bluetooth EarBuds _ with Super Bass and Digital Display Touch Control","price":2199,"url":"https://www.daraz.pk/products/m10-3500-mah-m10-3500-mah-10-i507450708.html","image":"https://img.drz.lazcdn.com/g/kf/Sb2dc375c3f754e2f9914c0d81a7373b0o.jpg_720x720q80.jpg","category":"Electronics & Gadgets","sold":"","ratings":""},{"id":"480180749","shop":"Fatima Noor traders","title":"Head Scalp Massager Rechargeable 3D Portable Handheld Rotating Head Massager With 4 Kneading Massage Heads | Waterproof Electric Scalp Massager For Hair Growth, Deep Clean And Relaxation | Portable Head Massager For Men And Women | Rechargeable Head Massager For Stress Relief And Hair Care","price":3899,"url":"https://www.daraz.pk/products/-i480180749.html","image":"https://img.drz.lazcdn.com/static/pk/p/a63a4eb8c6250bb3c6ce66a6bc5d8d28.jpg_720x720q80.jpg","category":"Health & Wellness","sold":"","ratings":""},{"id":"506996280","shop":"Fatima Noor traders","title":"360 Rotary Water Saving Kitchen Faucet Shower, Head Bathroom Faucet Aerator, Nozzle Tap, 360 Adjustable Faucet Extender Head for Sink Water Saving Bubbler","price":800,"url":"https://www.daraz.pk/products/360-i506996280.html","image":"https://img.drz.lazcdn.com/static/pk/p/5aee4e3b38aeaacedac7045709e897c3.jpg_720x720q80.jpg","category":"Kitchen & Dining","sold":"","ratings":""},{"id":"480225134","shop":"Fatima Noor traders","title":"Professional Hot Air Brush 3 in 1 for Girls for Hair Straightening, Blow Drying, and Volumizing / Heat Adjustable Styler Tool, Professional Hair Dryer, Ceramic Coating for Smooth Hair, Ideal for All Hair Types","price":3000,"url":"https://www.daraz.pk/products/1-3-3-i480225134.html","image":"https://img.drz.lazcdn.com/static/pk/p/9e06e0fd08024bb3f8fa9a801c99c45c.jpg_720x720q80.jpg","category":"Beauty & Personal Care","sold":"","ratings":""},{"id":"491418461","shop":"Fatima Noor traders","title":"High Quality EMS Mini Massager Gel Patch for Muscle Relaxation and Pain Relief (Only Patch)","price":1700,"url":"https://www.daraz.pk/products/ems-i491418461.html","image":"https://img.drz.lazcdn.com/static/pk/p/860652e23511223f30b1eb999adf26a5.jpg_720x720q80.jpg","category":"Health & Wellness","sold":"","ratings":"1"},{"id":"547604510","shop":"Fatima Noor traders","title":"2 in 1 Flawless Eyebrow Hair Remover Stylish & Fashionable Rechargeable Facial Hair Trimmer for Women Eyebrow, Lips, Nose, Face Hair Remover Eyebrow Trimmer Painless Eyebrow Epilator & LED Light","price":1700,"url":"https://www.daraz.pk/products/1-2-led-i547604510.html","image":"https://img.drz.lazcdn.com/static/pk/p/b1ba9d362423a3dbb538a4961a7494ae.jpg_720x720q80.jpg","category":"Beauty & Personal Care","sold":"","ratings":""},{"id":"506998311","shop":"Fatima Noor traders","title":"50Kg/110 Lbs Electronic Portable LCD Digital Scale Double Precision Luggage Weight Scales Balance Scale","price":2199,"url":"https://www.daraz.pk/products/50kg110-lcd-i506998311.html","image":"https://img.drz.lazcdn.com/static/pk/p/6e52ff8b65e2f1e045e8a335379f585f.jpg_720x720q80.jpg","category":"Home & Living","sold":"","ratings":""},{"id":"535200558","shop":"Fatima Noor traders","title":"Car Windshield Sun Shade Umbrella Foldable Car","price":2749,"url":"https://www.daraz.pk/products/-i535200558.html","image":"https://img.drz.lazcdn.com/static/pk/p/ff53fa7363c78d4a819b5e02fd8eb888.jpg_720x720q80.jpg","category":"Auto & Outdoor","sold":"","ratings":""},{"id":"532604298","shop":"Fatima Noor traders","title":"Electric Coffee Beater & Milk Frother - Rechargeable USB Hand Mixer Egg Beater for Coffee, Milkshake & Cake Batter - 2-in-1 Coffee Frother & Egg Beater with Adjustable Speeds, Stainless Steel","price":2200,"url":"https://www.daraz.pk/products/2-1-i532604298.html","image":"https://img.drz.lazcdn.com/static/pk/p/4ff5ba006d32d6615b270ac902dd2dd7.jpg_720x720q80.jpg","category":"Kitchen & Dining","sold":"27 sold","ratings":"11"},{"id":"490849588","shop":"Fatima Noor traders","title":"Multi Functional Hose Pipe Magic Flexible Water Hose Plastic Hoses Pipe With Spray_Gun To Watering Car Washing Water Hose Pipe (100 FT) 15M,22.5M,30M Expandable","price":2700,"url":"https://www.daraz.pk/products/100-i490849588.html","image":"https://img.drz.lazcdn.com/g/kf/Sfa21ddda4fca4a76ade80752313861f86.jpg_720x720q80.jpg","category":"Home & Living","sold":"","ratings":""},{"id":"535222236","shop":"Fatima Noor traders","title":"F3 Mobile Magnifier 3D Foldable Enlarge Screen Magnifying Mobile Phone F3 Mobile Phone Screen Magnifier 3D Video Amplifier Foldable HD Radiation Protection Enlarged Screen Magnifier For Smartphones","price":1199,"url":"https://www.daraz.pk/products/f3-3d-f3-3d-hd-i535222236.html","image":"https://img.drz.lazcdn.com/static/pk/p/5a7f87fb2910126672e5c57879c2604e.jpg_720x720q80.jpg","category":"Electronics & Gadgets","sold":"","ratings":""},{"id":"507001016","shop":"Fatima Noor traders","title":"Bed Sheet Tucker Tool Tucking Paddle for Bed Making Easier Bedsheet Change Helper Bed Skir Replacement Tool for Changing Bedsheets, Saving Time and Back Pain","price":1200,"url":"https://www.daraz.pk/products/-i507001016.html","image":"https://img.drz.lazcdn.com/static/pk/p/127ca61ee4053155cf4e1b382a67ec11.jpg_720x720q80.jpg","category":"Home & Living","sold":"","ratings":""},{"id":"491861936","shop":"Fatima Noor traders","title":"Rotatable Adjustable Cleaning Mop Triangle Mop with Stainless Steel Long Handle Push-Pull Squeezing Mop 360° Rotatable Triangular Floor Mop for Wall Window Bathroom Cleaning","price":3200,"url":"https://www.daraz.pk/products/-i491861936.html","image":"https://img.drz.lazcdn.com/static/pk/p/90ad95597f2db6cec174bc5b3940b6b1.jpg_720x720q80.jpg","category":"Home & Living","sold":"","ratings":""},{"id":"501819703","shop":"Fatima Noor traders","title":"Electric Hand Mixer Cake Egg Beater, Cream Blender Whisker Machine, Hand Beater, Baking Tool_Scarlet","price":2900,"url":"https://www.daraz.pk/products/-i501819703.html","image":"https://img.drz.lazcdn.com/g/kf/S064839a7594a4796922613a2ab2c5c45n.jpg_720x720q80.jpg","category":"Kitchen & Dining","sold":"","ratings":""},{"id":"631872616","shop":"Fatima Noor traders","title":"TV Remote Control Protective Case Air Conditioner Dust Cover Luminous Transparent Silicone","price":800,"url":"https://www.daraz.pk/products/tv-i631872616.html","image":"https://img.drz.lazcdn.com/static/pk/p/27b3041d80dd2e489a50fe522288850a.jpg_720x720q80.jpg","category":"Home & Living","sold":"","ratings":""},{"id":"614243827","shop":"Fatima Noor traders","title":"Ergonomic Baby Soft Carrier with Adjustable 3D Mesh Sling & Shoulder Straps| 2-in-1 Adjustable Baby Carrier for 0-36 Months | Comfortable & Breathable Infant Carrier for Newborns & Toddlers","price":1799,"url":"https://www.daraz.pk/products/3d-1-2-3d-i614243827.html","image":"https://img.drz.lazcdn.com/static/pk/p/586db8be7d6f568462058ee1d80fb18e.jpg_720x720q80.jpg","category":"Baby & Kids","sold":"","ratings":""},{"id":"631917444","shop":"Fatima Noor traders","title":"Pliers Button Press snap tool with 50pcs 9.5mm metal button ,prong ring press studs, DIY clothes five claw button press tool kit, metal snap button kit for sewing","price":1700,"url":"https://www.daraz.pk/products/50-95-diy-i631917444.html","image":"https://img.drz.lazcdn.com/static/pk/p/83cdfe39141094f67733e4ce06724bf2.jpg_720x720q80.jpg","category":"Home & Living","sold":"","ratings":""},{"id":"535579056","shop":"Fatima Noor traders","title":"Imported 500ml Double Wall Stainless Steel Vacuum Thermos Flask with Silicone Handle and Insulated Lid 2 in 1 Sports Water Bottle, Leakproof, BPA-Free, Keeps Drinks Hot & Cold for Hours – Ideal for Travel, Gym & Office","price":3050,"url":"https://www.daraz.pk/products/500-2-i535579056.html","image":"https://img.drz.lazcdn.com/static/pk/p/903d92babc0d00653ddddca1cad7b86c.jpg_720x720q80.jpg","category":"Kitchen & Dining","sold":"","ratings":""},{"id":"547620395","shop":"Fatima Noor traders","title":"1080° Swivel Faucet Splash Head Universal Splash Filter Faucet Sprayer Rotatable Arm Sink Aerator Multi-Functional 360° Rotating Kitchen Tap Extender for Bathroom Sink","price":1700,"url":"https://www.daraz.pk/products/1080-360-i547620395.html","image":"https://img.drz.lazcdn.com/static/pk/p/c0e7f7efa3445c080895cbc8f9f5ca7d.jpg_720x720q80.jpg","category":"Kitchen & Dining","sold":"","ratings":""},{"id":"478975657","shop":"Fatima Noor traders","title":"4 in 1 Handheld Electric Vegetable Cutter, USB Rechargeable Vegetable Cutter Slicer","price":5200,"url":"https://www.daraz.pk/products/1-4-usb-i478975657.html","image":"https://img.drz.lazcdn.com/static/pk/p/5541c5b67d3da3404c7f303851501854.jpg_720x720q80.jpg","category":"Kitchen & Dining","sold":"","ratings":"1"},{"id":"914669389","shop":"Fatima Noor traders","title":"3-in-1 Bathroom Cleaning Brush with Wiper – Long Handle, 120° Rotating Floor Scrub & Tiles Cleaner (Long Handle)","price":1599,"url":"https://www.daraz.pk/products/1-3-1-i914669389.html","image":"https://img.drz.lazcdn.com/static/pk/p/b5f816f43cc091c5ed05e0534f8485ee.jpg_720x720q80.jpg","category":"Home & Living","sold":"","ratings":"1"},{"id":"895889371","shop":"Fatima Noor traders","title":"K12 Portable Home Karaoke Machine with Mic – Wireless Bluetooth Mini Speaker with RGB Light & 4 Voice Changer Effects – Ideal for Kids & Adults","price":3199,"url":"https://www.daraz.pk/products/k12-rgb-4-i895889371.html","image":"https://img.drz.lazcdn.com/static/pk/p/021c3eb553a033748ec89049a9d246f1.jpg_720x720q80.jpg","category":"Electronics & Gadgets","sold":"","ratings":""},{"id":"930413900","shop":"Fatima Noor traders","title":"1PC Anti-Slip Sports Knee Pad – Compression Leg Support Brace for Running, Gym, Basketball, and Joint Pain Relief","price":1799,"url":"https://www.daraz.pk/products/1-i930413900.html","image":"https://img.drz.lazcdn.com/static/pk/p/389b36e28a7e8bdd63f0ee6d8be24dba.jpg_720x720q80.jpg","category":"Health & Wellness","sold":"7 sold","ratings":"1"},{"id":"895867857","shop":"Fatima Noor traders","title":"Unisex Adjustable Knee Support Brace – Compression Knee Pad for Joint Pain Relief, Sports, Gym, Cycling & Running – Breathable Elastic Knee Sleeve for Men & Women","price":1699,"url":"https://www.daraz.pk/products/-i895867857.html","image":"https://img.drz.lazcdn.com/static/pk/p/fede0ebb16034d4789cc6db1e48b0c58.jpg_720x720q80.jpg","category":"Health & Wellness","sold":"","ratings":""},{"id":"896111589","shop":"Fatima Noor traders","title":"2-in-1 Unisex Nose Hair Trimmer – Manual Nasal Hair Remover Tool – Painless & Portable Nose Hair Cutter for Men & Women – No Battery Needed","price":1400,"url":"https://www.daraz.pk/products/1-2-i896111589.html","image":"https://img.drz.lazcdn.com/static/pk/p/5dfc59a11afcf40e8766cae52f5f57d4.jpg_720x720q80.jpg","category":"Beauty & Personal Care","sold":"","ratings":""},{"id":"895871498","shop":"Fatima Noor traders","title":"6-in-1 60W Fast Charging Cable Set | Multi-Cable Adapter Kit with Storage Box, Phone Holder & Data Transfer – USB Type-C, Lightning, Micro USB for iPhone, Android & More","price":1199,"url":"https://www.daraz.pk/products/1-6-60-i895871498.html","image":"https://img.drz.lazcdn.com/static/pk/p/abf50299ed073973d004326671885d38.jpg_720x720q80.jpg","category":"Electronics & Gadgets","sold":"","ratings":""},{"id":"896120358","shop":"Fatima Noor traders","title":"16 PCS Manicure Pedicure Set – Professional Stainless Steel Nail Clipper Kit with Travel-Friendly Leather Case – Grooming Kit for Men & Women","price":2199,"url":"https://www.daraz.pk/products/16-i896120358.html","image":"https://img.drz.lazcdn.com/static/pk/p/319aa2dea3d802d84540e409abf243e5.jpg_720x720q80.jpg","category":"Beauty & Personal Care","sold":"","ratings":""},{"id":"914801164","shop":"Fatima Noor traders","title":"Rechargeable Electric Arc USB Lighter with Type-C Charging & LED Display – Flameless, Windproof, Flexible Neck Lighter for Candles, Kitchen & Outdoor Use","price":1799,"url":"https://www.daraz.pk/products/360-i914801164.html","image":"https://img.drz.lazcdn.com/static/pk/p/459641de4c08d3fdb8bb5a97f61c0f6f.jpg_720x720q80.jpg","category":"Electronics & Gadgets","sold":"","ratings":""},{"id":"894551885","shop":"Fatima Noor traders","title":"Pregnancy Support Belt for Women Breathable Design / Pregnancy Belly Band for Pregnant Women / Comfortable Maternity Belt for Back Support & Belly Lift","price":1699,"url":"https://www.daraz.pk/products/-i894551885.html","image":"https://img.drz.lazcdn.com/static/pk/p/bf8e30b34ba6cbd8cdcf5f9d63ee06a6.jpg_720x720q80.jpg","category":"Health & Wellness","sold":"","ratings":""},{"id":"895880629","shop":"Fatima Noor traders","title":"K8 Wireless Collar Mic for YouTube, Vlogging & Live Streaming – Lavalier Microphone for Type-C & iOS Devices","price":3100,"url":"https://www.daraz.pk/products/k8-c-ios-i895880629.html","image":"https://img.drz.lazcdn.com/static/pk/p/e5770e2efdbf41a1e1a24aeec8c36e07.jpg_720x720q80.jpg","category":"Electronics & Gadgets","sold":"","ratings":""},{"id":"895463880","shop":"Fatima Noor traders","title":"PERIOD CRAMP RELIEF BELT -Portable Menstrual Heating Pad, Heated Belly Belt for Menstrual Cramp Relief 3 Heat Levels & 4 Vibration Modes","price":2799,"url":"https://www.daraz.pk/products/3-4-i895463880.html","image":"https://img.drz.lazcdn.com/static/pk/p/650dc1a46a8bfa35798045699ab07a48.jpg_720x720q80.jpg","category":"Health & Wellness","sold":"","ratings":""},{"id":"896340127","shop":"Fatima Noor traders","title":"Electric Lint Remover for Clothes – USB Fabric Shaver & Fluff Remover with Lint Roller – Portable Sweater & Woolen Clothes Cleaner","price":3200,"url":"https://www.daraz.pk/products/-i896340127.html","image":"https://img.drz.lazcdn.com/static/pk/p/16c5210d0cd8b7f6de8e3ba0dd6b07d7.jpg_720x720q80.jpg","category":"Home & Living","sold":"5 sold","ratings":"5"},{"id":"895471730","shop":"Fatima Noor traders","title":"360 Degree WiFi Bulb CCTV Camera | 2MP Wireless Light Bulb Camera with Motion Detection, Night Vision & Two-Way Talk – 2MP WiFi RU CCTV Camera","price":3699,"url":"https://www.daraz.pk/products/360-wifi-cctv-2mp-wifi-ru-cctv-i895471730.html","image":"https://img.drz.lazcdn.com/static/pk/p/2b8685e02cfc09f37e9d5f4a8bd3cbdb.jpg_720x720q80.jpg","category":"Electronics & Gadgets","sold":"","ratings":""},{"id":"894755951","shop":"Fatima Noor traders","title":"Migraine Relief Gel Cap – Reusable Hot & Cold Therapy Head Cap for Headache, Sinus & Migraine Pain – Stretchable Gel Ice Cap for Men & Women","price":1499,"url":"https://www.daraz.pk/products/-i894755951.html","image":"https://img.drz.lazcdn.com/static/pk/p/46d6e4fcff524fb257b8deab8b54adf6.jpg_720x720q80.jpg","category":"Health & Wellness","sold":"","ratings":""},{"id":"895872723","shop":"Fatima Noor traders","title":"Handy Stitch Portable Sewing Machine – Handheld Cordless Stitcher for Quick Repairs, Tailoring, and DIY Sewing Projects","price":3099,"url":"https://www.daraz.pk/products/diy-i895872723.html","image":"https://img.drz.lazcdn.com/static/pk/p/cdc79cf8c4431fc48219e3754ddac7fa.jpg_720x720q80.jpg","category":"Home & Living","sold":"","ratings":""},{"id":"933075791","shop":"Fatima Noor traders","title":"Face & Neck Massager – Neck Face Lifting Massager Anti Wrinkle Double Chin Skin Tightening Device Tool","price":2700,"url":"https://www.daraz.pk/products/-i933075791.html","image":"https://img.drz.lazcdn.com/g/kf/Saa4f9af64465495db0d6dd5d96d1a541j.png_720x720q80.png","category":"Beauty & Personal Care","sold":"","ratings":""},{"id":"895882353","shop":"Fatima Noor traders","title":"A9 Mini WiFi Wireless Camera | Rechargeable IP Camera with Voice Recording & WDR Sensor | Indoor Security Camera for Android & iOS","price":1899,"url":"https://www.daraz.pk/products/a9-wifi-wdr-android-ios-i895882353.html","image":"https://img.drz.lazcdn.com/static/pk/p/b96f82a666d2d22714cf53188ace0285.jpg_720x720q80.jpg","category":"Electronics & Gadgets","sold":"19 sold","ratings":"3"},{"id":"894771699","shop":"Fatima Noor traders","title":"Electric Grinder Machine for Kitchen – 350W Multifunctional Spice & Masala Grinder with Stainless Steel Blades – For Dry Nuts, Seeds, Coffee, Salt & Pepper","price":3199,"url":"https://www.daraz.pk/products/350-i894771699.html","image":"https://img.drz.lazcdn.com/static/pk/p/3db81c5fb4c8216049e52da6173a83bb.jpg_720x720q80.jpg","category":"Kitchen & Dining","sold":"","ratings":""},{"id":"894844005","shop":"Fatima Noor traders","title":"Portable Mesh Nebulizer (JSL-W302) – Silent Handheld Ultrasonic Nebulizer Machine for Kids & Adults – Battery Operated, Low Noise & Travel-Friendly","price":2599,"url":"https://www.daraz.pk/products/jsl-w302-i894844005.html","image":"https://img.drz.lazcdn.com/static/pk/p/9d96452a08ed4e86662e037d4e6b8535.jpg_720x720q80.jpg","category":"Health & Wellness","sold":"6 sold","ratings":"5"},{"id":"895867786","shop":"Fatima Noor traders","title":"2-in-1 Hair Remover & Eyebrow Trimmer for Women – Original Painless Electric Facial Hair Shaver & Body Hair Removal Device | USB Rechargeable & Portable Beauty Tool","price":2199,"url":"https://www.daraz.pk/products/1-2-usb-i895867786.html","image":"https://img.drz.lazcdn.com/static/pk/p/cb774851e2c19e8bea563eaaf0d8da0e.jpg_720x720q80.jpg","category":"Beauty & Personal Care","sold":"","ratings":""},{"id":"894777555","shop":"Fatima Noor traders","title":"Astronaut Galaxy Projector Night Light – 360° Rotating Star Nebula LED Lamp with Remote Control – Space-Themed Bedroom Light for Kids & Adults","price":4899,"url":"https://www.daraz.pk/products/360-led-i894777555.html","image":"https://img.drz.lazcdn.com/static/pk/p/0fe9636be5ab599ea78764425aebb542.jpg_720x720q80.jpg","category":"Electronics & Gadgets","sold":"","ratings":""},{"id":"1987980230","shop":"Fatima Noor traders","title":"909 Electric Hair Straightening Brush for Women - 2-in-1 Professional Styling Tool | 3 Minute Quick Straight Hair | Best Hair Straightener for Girls & Women | Electric Heating Comb & Straightening Brush Combo | High Quality & Affordable","price":1299,"url":"https://www.daraz.pk/products/1-2-3-i1987980230.html","image":"https://img.drz.lazcdn.com/g/kf/S235dda73669b4f99a453483a52847ae8l.jpg_720x720q80.jpg","category":"Beauty & Personal Care","sold":"","ratings":""},{"id":"1987864074","shop":"Fatima Noor traders","title":"Rechargeable EMS Mini Body Massager Portable and Rechargeable Microcurrent Mini Pain Relief Neck Massager","price":750,"url":"https://www.daraz.pk/products/ems-i1987864074.html","image":"https://img.drz.lazcdn.com/g/kf/S3ec827fec2954027be5212483b4863bdZ.jpg_720x720q80.jpg","category":"Health & Wellness","sold":"","ratings":""},{"id":"1987846500","shop":"Fatima Noor traders","title":"2 in 1 Facial Hair Remover and Eyebrow Trimmer for Women, Electric Facial Hair Remover with LED Light, Painless Eyebrow Shaver & Face Hair Removal Machine, Portable Precision Trimmer for Upper Lip, Chin, Cheeks, Arms, Legs, Armpits & Bikini Area","price":1180,"url":"https://www.daraz.pk/products/1-2-led-i1987846500.html","image":"https://img.drz.lazcdn.com/g/kf/S076da44e737548d4956c697e5fd10f6dj.jpg_720x720q80.jpg","category":"Beauty & Personal Care","sold":"","ratings":""},{"id":"1987844598","shop":"Fatima Noor traders","title":"Unisex Electric Hair Growth Comb with Scalp Massage, Rechargeable Hair Comb with Nano Fog Steam Spray Hydration & Red/Blue LED Light Therapy , Anti Hair Fall Hair Growth Brush with 3 Vibration Modes for Home Hair Spa & Scalp Care","price":1550,"url":"https://www.daraz.pk/products/led-3-i1987844598.html","image":"https://img.drz.lazcdn.com/g/kf/Sd3eda3bfb9b94b6fa6f704f17d4ae7edF.jpg_720x720q80.jpg","category":"Beauty & Personal Care","sold":"","ratings":""},{"id":"1987840713","shop":"Fatima Noor traders","title":"Rechargeable Pedi Callus Remover Tool for Feet – Electric Pedi Callus Remover - Professional Pedicure Foot File Machine for Cracked Heels & Dead Skin Removal – Electric Foot Grinder - Foot Dead Skin Remover Tool","price":1220,"url":"https://www.daraz.pk/products/-i1987840713.html","image":"https://img.drz.lazcdn.com/g/kf/Sd1391ee0f0204eba96b84daaf8cd2763N.jpg_720x720q80.jpg","category":"Beauty & Personal Care","sold":"","ratings":""},{"id":"1990022625","shop":"Fatima Noor traders","title":"Night Light Star Lamp Starry Sky Projector Baby Light 360° Rotation LED Star Light Lamp Table Night Lamp with 8 Color Lights Projection Perfect Gift for Babies and Children","price":1249,"url":"https://www.daraz.pk/products/360-led-8-i1990022625.html","image":"https://img.drz.lazcdn.com/g/kf/S9d10e2e6c28e41c1af4fa66bf615a33eM.jpg_720x720q80.jpg","category":"Electronics & Gadgets","sold":"","ratings":""},{"id":"1990012836","shop":"Fatima Noor traders","title":"Multi-Purpose Greek Yogurt Maker and Beverage Strainer","price":1549,"url":"https://www.daraz.pk/products/-i1990012836.html","image":"https://img.drz.lazcdn.com/g/kf/S8d1b42e4e002456ebb5489b70b36ee9bd.jpg_720x720q80.jpg","category":"Kitchen & Dining","sold":"","ratings":""},{"id":"1990012825","shop":"Fatima Noor traders","title":"Universal 100% Waterproof Washing Machine Cover - Top Loader Automatic / Semi Auto All Brands Supported Durable Oxford Polyester - Washer and Dryer Covers for Sheds, Garages, Balcony 9KG-10KG-11KG-12KG-13KG-15KG","price":899,"url":"https://www.daraz.pk/products/100-i1990012825.html","image":"https://img.drz.lazcdn.com/g/kf/S80f2a0654dbc4a338e6159f2435803a5P.jpg_720x720q80.jpg","category":"Home & Living","sold":"","ratings":""},{"id":"1990010860","shop":"Fatima Noor traders","title":"Universal Double Coated Waterproof Bike Cover, Scratch & Dust Proof Bike Parking Cover, Top Cover for Honda 70cc to 125cc","price":899,"url":"https://www.daraz.pk/products/70cc-125cc-i1990010860.html","image":"https://img.drz.lazcdn.com/g/kf/Sbbff4af7ac354f8ab937608c9b33b8354.jpg_720x720q80.jpg","category":"Auto & Outdoor","sold":"","ratings":""},{"id":"1990010846","shop":"Fatima Noor traders","title":"AC Cover for invertor 1.5 Ton Indoor & Outdoor unit 100% Water Proof Dust proof","price":749,"url":"https://www.daraz.pk/products/ac-15-100-i1990010846.html","image":"https://img.drz.lazcdn.com/g/kf/Sd4905399b5524846b781854bed687352e.jpg_720x720q80.jpg","category":"Home & Living","sold":"","ratings":""},{"id":"1990008883","shop":"Fatima Noor traders","title":"Aluminium Laptop Stand Silver & Black - 7 Gear To Adjust Height & Anti Slip Rubber Grip - Full Metal Body Adjustable Portable And Foldable Laptop Stand","price":1199,"url":"https://www.daraz.pk/products/7-i1990008883.html","image":"https://img.drz.lazcdn.com/g/kf/Scc90092c207340cb83369d259202c32bT.jpg_720x720q80.jpg","category":"Electronics & Gadgets","sold":"","ratings":""},{"id":"1989049093","shop":"Fatima Noor traders","title":"360° Rotating Makeup Brush Storage Box Portable Desktop Cosmetic Organizer,7 Slots Transparent Makeup Brush Box Dust Free Makeup Brush Organizer for Display Stand Bedroom Dresser Bathroom Counter Top.","price":1149,"url":"https://www.daraz.pk/products/360-7-i1989049093.html","image":"https://img.drz.lazcdn.com/g/kf/S4cb5cf1b1c1948ecaaa0fbbbc63c0d41A.jpg_720x720q80.jpg","category":"Beauty & Personal Care","sold":"","ratings":""},{"id":"1989027651","shop":"Fatima Noor traders","title":"3 Pack Wireless Tap LED Puck Lights with Remote Control – Stick Anywhere Night Lights with Adjustable Brightness for Home, Office, or Stairs","price":1699,"url":"https://www.daraz.pk/products/3-led-i1989027651.html","image":"https://img.drz.lazcdn.com/g/kf/Sc91064ef666241a68adfd9b15291dd2b8.jpg_720x720q80.jpg","category":"Electronics & Gadgets","sold":"","ratings":""},{"id":"1989023884","shop":"Fatima Noor traders","title":"5pcs Stainless Steel Bowl Set Premium Quallity with Lid Kitchen Refrigerator Food Storage Mixing Bowls Sealed","price":1399,"url":"https://www.daraz.pk/products/5-i1989023884.html","image":"https://img.drz.lazcdn.com/g/kf/S29b0ea3062cb437b8fa1cd1b0802d8b1V.jpg_720x720q80.jpg","category":"Kitchen & Dining","sold":"","ratings":""},{"id":"1989021860","shop":"Fatima Noor traders","title":"Heavy Duty Tool Box - 12.5 Inch Heavy Duty First Aid Box – Plastic Emergency Medicine Storage Cabinet & Organizer for Home/Office","price":1249,"url":"https://www.daraz.pk/products/125-i1989021860.html","image":"https://img.drz.lazcdn.com/g/kf/S08b6cffaf3da4cb1bacaefc2bc1813168.jpg_720x720q80.jpg","category":"Health & Wellness","sold":"","ratings":""},{"id":"487934598","shop":"Fatima Noor traders","title":"Pakistan Herbal Moringa 60 Capsules 100% Pure capsule & Natural Food Supplement - Best For Weight Loss & imune","price":2200,"url":"https://www.daraz.pk/products/60-100-i487934598.html","image":"https://img.drz.lazcdn.com/static/pk/p/90c28031047e754edd617e7cb96f9375.jpg_720x720q80.jpg","category":"Health & Wellness","sold":"8 sold","ratings":"6"},{"id":"469126589","shop":"Fatima Noor traders","title":"Feeder Warmer Portable USB Milk Bottle Heater for Baby Travelling, Intelligent Constant 42 °C Heat Preservation, Infant Feeder Storage Cover Pouch for Indoor Use","price":1900,"url":"https://www.daraz.pk/products/42-i469126589.html","image":"https://img.drz.lazcdn.com/static/pk/p/22a5090278f1374f593bf27fc6fe1816.jpg_720x720q80.jpg","category":"Baby & Kids","sold":"25 sold","ratings":"10"},{"id":"535515873","shop":"Fatima Noor traders","title":"Portable Mini Steam Ironing Machine / Micro Iron Foldable for Steam Ironing / Mini Travel Iron Foldable Garment Steamer / Good for Travel / Outing Purpose (Applicable Material : Linen, Velvet, Chemical Fiber, Polyester)","price":3099,"url":"https://www.daraz.pk/products/-i535515873.html","image":"https://img.drz.lazcdn.com/static/pk/p/108590338f97a6c3dc422c638716bde4.jpg_720x720q80.jpg","category":"Electronics & Gadgets","sold":"","ratings":""}];
+const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720"><rect width="100%" height="100%" fill="#e7f4ee"/><text x="50%" y="50%" font-family="Arial" font-size="34" fill="#0b6e4f" text-anchor="middle">Fatima Noor Traders</text></svg>');
+
+const state = { query: "", category: "All", shop: "all", sort: "featured" };
+const cart = new Map(); // product id -> qty
+try {
+  const saved = JSON.parse(localStorage.getItem("fnt-cart") || "[]");
+  for (const [id, qty] of saved) if (PRODUCTS.some(p => p.id === id) && qty > 0) cart.set(id, qty);
+} catch (e) { /* cart stays empty */ }
+
+const $ = id => document.getElementById(id);
+const money = n => "PKR " + n.toLocaleString("en-PK");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byId = id => PRODUCTS.find(p => p.id === id);
+
+
+/* Language: English / Roman Urdu */
+let currentLang = "en";
+try { currentLang = localStorage.getItem("fnt-lang") === "ur" ? "ur" : "en"; } catch (e) {}
+const I18N = {
+  en: {
+    cart:"Cart", heroTitle:"Everyday essentials, all in one place.",
+    heroText:"Shop products from Fatima Noor Traders. Add items to your cart and send your order directly through WhatsApp. Order, payment, and delivery details will be confirmed on WhatsApp.",
+    shopProducts:"Shop Products", productCount:"61 products", waOrdering:"WhatsApp ordering",
+    search:"Search products… (e.g. camera, massager, cover)", sort:"Sort", featured:"Featured",
+    priceLow:"Price: Low to High", priceHigh:"Price: High to Low", nameAZ:"Name: A to Z", nameZA:"Name: Z to A",
+    howOrderTitle:"How to Order", howOrderText:"Add your selected products to the cart, enter your name, phone number, city, and address, then select “Send Order via WhatsApp.” Your order will be sent to us on WhatsApp.",
+    paymentTitle:"Payment and Delivery", paymentText:"We accept COD (Cash on Delivery), Bank Transfer, Easypaisa, and JazzCash. Payment account details and delivery details will be confirmed on WhatsApp.",
+    questionsTitle:"Questions?", questionsText:'For questions about any product, contact us on WhatsApp: <a href="https://wa.me/923212151336" target="_blank" rel="noopener"><b>03212151336</b></a>',
+    footerOrder:'Fatima Noor Traders products — order on WhatsApp: <a href="https://wa.me/923212151336" target="_blank" rel="noopener">03212151336</a>',
+    footerNote:"Order, payment, and delivery details will be confirmed on WhatsApp.",
+    askAssistant:"Ask Assistant", assistantTitle:"Store Assistant", assistantSubtitle:"Product help, prices, and ordering guidance",
+    quickOrder:"How to order", quickDelivery:"Delivery & payment", quickUnder:"Under PKR 1,000", quickWhatsApp:"WhatsApp us",
+    askPlaceholder:"Ask about a product or price...", send:"Send", quantity:"Quantity", addToCart:"Add to Cart", details:"Details",
+    modalNote:"Order, payment, and delivery details will be confirmed on WhatsApp.", viewDaraz:"View this product on Daraz",
+    yourCart:"Your Cart", subtotal:"Subtotal", orderDetails:"Order details", fullName:"Full Name *", phone:"Phone / WhatsApp number *",
+    city:"City *", address:"Complete Address *", sendOrder:"Send Order via WhatsApp",
+    drawerNote:"WhatsApp will open with your cart and details pre-filled. Simply press Send. Order, payment, and delivery details will be confirmed on WhatsApp.",
+    shown:"shown", product:"product", products:"products", noProducts:"No products found",
+    noProductsText:"Try changing your search or filters, or ask us on WhatsApp: 03212151336",
+    added:"Added to cart ✓", cartEmpty:"Your cart is empty", cartEmptyText:"Add products to your cart, then send your order through WhatsApp.",
+    remove:"Remove", reviews:"Customer Reviews", writeReview:"Write a review", yourName:"Your name", reviewPlaceholder:"How was the product? Good or bad, write your review...", submitReview:"Submit Review", noReviews:"No reviews yet. Be the first to review this product.", reviewThanks:"Thank you! Your review has been published.", paymentMethod:"Payment Method *", selectPayment:"Select payment method", sold:"sold", rating:"rating", ratings:"ratings",
+    botHello:"Hello! I can help you find products, check prices, and explain how to order. What are you looking for?",
+    botGreeting:"Hello! Ask me about any product, price, category, or how to place an order.",
+    botOrder:"To order, add your selected products to the cart, open the cart, enter your name, phone number, city, and complete address, then select “Send Order via WhatsApp.”",
+    botDelivery:"We accept COD (Cash on Delivery), Bank Transfer, Easypaisa, and JazzCash. Payment account and delivery details are confirmed on WhatsApp before your order is finalized. Contact: 03212151336.",
+    botContact:"You can contact Fatima Noor Traders on WhatsApp at 03212151336.",
+    botCategories:"We currently list 61 products across Health & Wellness, Kitchen & Dining, Electronics & Gadgets, Beauty & Personal Care, Home & Living, Auto & Outdoor, and Baby & Kids. Tell me what you are looking for.",
+    botFound:"I found these matching products:",
+    botNoMatch:"I could not find an exact match. Try a product name such as “camera”, “massager”, “cover”, or “mic”, or contact us on WhatsApp: 03212151336."
+  },
+  ur: {
+    cart:"Cart", heroTitle:"Roz-marra ki useful products, ek hi jagah.",
+    heroText:"Fatima Noor Traders ke tamam products yahan available hain. Product cart me add karein aur order seedha WhatsApp par bhej dein. Order, payment aur delivery ki details WhatsApp par confirm ki jayengi.",
+    shopProducts:"Products Dekhein", productCount:"61 products", waOrdering:"WhatsApp par order",
+    search:"Product search karein… (maslan camera, massager, cover)", sort:"Sort", featured:"Featured",
+    priceLow:"Price: Kam se Zyada", priceHigh:"Price: Zyada se Kam", nameAZ:"Name: A se Z", nameZA:"Name: Z se A",
+    howOrderTitle:"Order Kaise Karein?", howOrderText:"Pasandeeda products cart me add karein, apna naam, phone, city aur address likhein, phir “WhatsApp par Order Bhejein” dabayein. Aap ka order hamare WhatsApp par aa jayega.",
+    paymentTitle:"Payment aur Delivery", paymentText:"Payment COD (Cash on Delivery), Bank Transfer, Easypaisa aur JazzCash se ho sakti hai. Account aur delivery ki details WhatsApp par confirm ki jayengi.",
+    questionsTitle:"Sawal Hai?", questionsText:'Kisi bhi product ke baare me sawal ho to WhatsApp karein: <a href="https://wa.me/923212151336" target="_blank" rel="noopener"><b>03212151336</b></a>',
+    footerOrder:'Fatima Noor Traders ke products — order ke liye WhatsApp: <a href="https://wa.me/923212151336" target="_blank" rel="noopener">03212151336</a>',
+    footerNote:"Order, payment aur delivery ki details WhatsApp par confirm ki jayengi.",
+    askAssistant:"Assistant se Poochein", assistantTitle:"Store Assistant", assistantSubtitle:"Product, price aur order ki rehnumai",
+    quickOrder:"Order kaise karein", quickDelivery:"Delivery aur payment", quickUnder:"PKR 1,000 se kam", quickWhatsApp:"WhatsApp karein",
+    askPlaceholder:"Product ya price ke baare me poochein...", send:"Bhejein", quantity:"Quantity", addToCart:"Cart me Add Karein", details:"Details",
+    modalNote:"Order, payment aur delivery ki details WhatsApp par confirm ki jayengi.", viewDaraz:"Ye product Daraz par bhi dekhein",
+    yourCart:"Aap ka Cart", subtotal:"Subtotal", orderDetails:"Order ki details", fullName:"Poora Naam *", phone:"Phone / WhatsApp Number *",
+    city:"City *", address:"Poora Address *", sendOrder:"WhatsApp par Order Bhejein",
+    drawerNote:"WhatsApp khul jayega jahan aap ka cart aur details pehle se likhe honge, bas Send dabayein. Order, payment aur delivery ki details WhatsApp par confirm ki jayengi.",
+    shown:"dikh rahe hain", product:"product", products:"products", noProducts:"Koi product nahi mila",
+    noProductsText:"Search ya filter change karke dobara try karein, ya WhatsApp par pooch lein: 03212151336",
+    added:"Cart me add ho gaya ✓", cartEmpty:"Cart khaali hai", cartEmptyText:"Products cart me add karein, phir yahan se WhatsApp par order bhejein.",
+    remove:"Remove Karein", reviews:"Customer Reviews", writeReview:"Apna review likhein", yourName:"Aap ka naam", reviewPlaceholder:"Product kaisa tha? Acha ya bura, apna review likhein...", submitReview:"Review Bhejein", noReviews:"Abhi koi review nahi hai. Pehla review aap dein.", reviewThanks:"Shukriya! Aap ka review publish ho gaya hai.", paymentMethod:"Payment Method *", selectPayment:"Payment method select karein", sold:"sold", rating:"rating", ratings:"ratings",
+    botHello:"Assalam-o-Alaikum! Me product dhoondne, price batane aur order ka tareeqa samjhane me madad kar sakta hun. Aap kya dhoond rahe hain?",
+    botGreeting:"Assalam-o-Alaikum! Kisi product, price, category ya order ke baare me poochein.",
+    botOrder:"Order karne ke liye pasandeeda products cart me add karein, cart kholein, apna naam, phone number, city aur poora address likhein, phir “WhatsApp par Order Bhejein” dabayein.",
+    botDelivery:"Payment COD (Cash on Delivery), Bank Transfer, Easypaisa aur JazzCash se ho sakti hai. Account aur delivery ki details order final hone se pehle WhatsApp par confirm ki jayengi. Rabta: 03212151336.",
+    botContact:"Aap Fatima Noor Traders se WhatsApp par 03212151336 par rabta kar sakte hain.",
+    botCategories:"Hamare paas 61 products hain: Health & Wellness, Kitchen & Dining, Electronics & Gadgets, Beauty & Personal Care, Home & Living, Auto & Outdoor aur Baby & Kids. Batayein aap kya dhoond rahe hain.",
+    botFound:"Ye matching products mil gaye hain:",
+    botNoMatch:"Exact product nahi mila. “camera”, “massager”, “cover” ya “mic” jaisa naam try karein, ya WhatsApp par poochein: 03212151336."
+  }
+};
+const CATEGORY_UR = {"All":"Sab","Health & Wellness":"Health & Wellness","Kitchen & Dining":"Kitchen & Dining","Electronics & Gadgets":"Electronics & Gadgets","Beauty & Personal Care":"Beauty & Personal Care","Home & Living":"Home & Living","Auto & Outdoor":"Auto & Outdoor","Baby & Kids":"Baby & Kids"};
+const t = key => I18N[currentLang][key] || I18N.en[key] || key;
+function setText(id, key) { const el = $(id); if (el) el.textContent = t(key); }
+function applyLanguage() {
+  document.documentElement.lang = currentLang === "ur" ? "ur" : "en";
+  $("languageSelect").value = currentLang;
+  setText("cartLabel","cart"); setText("heroTitle","heroTitle"); setText("heroText","heroText");
+  setText("shopProductsBtn","shopProducts"); setText("productCountChip","productCount"); setText("waOrderingChip","waOrdering");
+  $("search").placeholder = t("search"); setText("sortLabel","sort");
+  const sort = $("sortBy"); sort.options[0].textContent = t("featured"); sort.options[1].textContent = t("priceLow");
+  sort.options[2].textContent = t("priceHigh"); sort.options[3].textContent = t("nameAZ"); sort.options[4].textContent = t("nameZA");
+  setText("howOrderTitle","howOrderTitle"); setText("howOrderText","howOrderText");
+  setText("paymentTitle","paymentTitle"); setText("paymentText","paymentText");
+  setText("questionsTitle","questionsTitle"); $("questionsText").innerHTML = t("questionsText");
+  $("footerOrder").innerHTML = t("footerOrder"); setText("footerNote","footerNote");
+  setText("assistantBtnLabel","askAssistant"); setText("assistantTitle","assistantTitle"); setText("assistantSubtitle","assistantSubtitle");
+  const quick = document.querySelectorAll(".assistant-quick button, .assistant-quick a");
+  if (quick[0]) { quick[0].textContent = t("quickOrder"); quick[0].dataset.botQuestion = currentLang === "ur" ? "Order kaise karun?" : "How do I order?"; }
+  if (quick[1]) { quick[1].textContent = t("quickDelivery"); quick[1].dataset.botQuestion = currentLang === "ur" ? "Delivery aur payment ki details kya hain?" : "What are the delivery and payment details?"; }
+  if (quick[2]) { quick[2].textContent = t("quickUnder"); quick[2].dataset.botQuestion = currentLang === "ur" ? "PKR 1000 se kam products dikhayein" : "Show products under PKR 1000"; }
+  if (quick[3]) quick[3].textContent = t("quickWhatsApp");
+  $("assistantInput").placeholder = t("askPlaceholder"); setText("assistantSend","send");
+  setText("quantityLabel","quantity"); setText("modalAdd","addToCart"); setText("modalNote","modalNote"); setText("modalDaraz","viewDaraz");
+  setText("cartTitle","yourCart"); setText("subtotalLabel","subtotal"); setText("orderDetailsTitle","orderDetails");
+  document.querySelector('label[for="custName"]').textContent = t("fullName");
+  document.querySelector('label[for="custPhone"]').textContent = t("phone");
+  document.querySelector('label[for="custCity"]').textContent = t("city");
+  document.querySelector('label[for="custAddress"]').textContent = t("address");
+  setText("waOrder","sendOrder"); setText("drawerNote","drawerNote");
+  document.querySelectorAll("#categoryChips .chip").forEach(ch => {
+    ch.textContent = currentLang === "ur" ? (CATEGORY_UR[ch.dataset.category] || ch.dataset.category) : ch.dataset.category;
+  });
+  setText("reviewsTitle","reviews"); setText("writeReviewTitle","writeReview");
+  $("reviewName").placeholder = t("yourName"); $("reviewComment").placeholder = t("reviewPlaceholder");
+  setText("reviewSubmit","submitReview"); setText("paymentMethodLabel","paymentMethod");
+  $("paymentMethod").options[0].textContent = t("selectPayment");
+  render(); renderCart();
+}
+
+function metaText(p) {
+  const bits = [];
+  if (p.sold) bits.push(p.sold.replace("sold", t("sold")));
+  if (p.ratings) bits.push(p.ratings + " " + (p.ratings === "1" ? t("rating") : t("ratings")));
+  return bits.join(" · ");
+}
+
+/* Category chips */
+const categories = ["All", ...new Set(PRODUCTS.map(p => p.category))];
+$("categoryChips").innerHTML = categories.map(c =>
+  `<button type="button" class="chip" data-category="${esc(c)}" aria-pressed="${c === "All"}">${esc(c)}</button>`).join("");
+$("categoryChips").addEventListener("click", e => {
+  const btn = e.target.closest("[data-category]");
+  if (!btn) return;
+  state.category = btn.dataset.category;
+  document.querySelectorAll("#categoryChips .chip").forEach(ch =>
+    ch.setAttribute("aria-pressed", String(ch.dataset.category === state.category)));
+  render();
+});
+
+$("search").addEventListener("input", e => { state.query = e.target.value.trim().toLowerCase(); render(); });
+$("sortBy").addEventListener("change", e => { state.sort = e.target.value; render(); });
+
+function visibleProducts() {
+  let list = PRODUCTS.filter(p =>
+    (state.category === "All" || p.category === state.category) &&
+    (!state.query || (p.title + " " + p.shop + " " + p.category).toLowerCase().includes(state.query)));
+  if (state.sort === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
+  if (state.sort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
+  if (state.sort === "name-asc") list = [...list].sort((a, b) => a.title.localeCompare(b.title));
+  if (state.sort === "name-desc") list = [...list].sort((a, b) => b.title.localeCompare(a.title));
+  return list;
+}
+
+function render() {
+  const list = visibleProducts();
+  $("resultLine").textContent = list.length + " " + (list.length === 1 ? t("product") : t("products")) + " " + t("shown");
+  $("grid").innerHTML = list.length ? list.map(p => `
+    <article class="card">
+      <button type="button" class="card-img" data-detail="${p.id}" aria-label="Details: ${esc(p.title)}">
+        <img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+      </button>
+      <div class="card-body">
+        <span class="shop-tag">${esc(p.shop)}</span>
+        <h3>${esc(p.title)}</h3>
+        <p class="meta">${esc(metaText(p))}</p>${cardStars(p)}
+        <div class="price-row"><span class="price"><small>PKR</small> ${p.price.toLocaleString("en-PK")}</span></div>
+        <div class="card-actions">
+          <button type="button" class="add-btn" data-add="${p.id}">${t("addToCart")}</button>
+          <button type="button" class="detail-btn" data-detail="${p.id}">${t("details")}</button>
+        </div>
+      </div>
+    </article>`).join("")
+    : `<div class="empty"><b>${t("noProducts")}</b>${t("noProductsText")}</div>`;
+}
+
+$("grid").addEventListener("click", e => {
+  const add = e.target.closest("[data-add]");
+  const detail = e.target.closest("[data-detail]");
+  if (add) addToCart(add.dataset.add, 1);
+  else if (detail) openModal(detail.dataset.detail);
+});
+
+/* Cart */
+function saveCart() {
+  try { localStorage.setItem("fnt-cart", JSON.stringify([...cart])); } catch (e) {}
+}
+function cartCount() { return [...cart.values()].reduce((a, b) => a + b, 0); }
+function cartSubtotal() { return [...cart].reduce((sum, [id, qty]) => sum + byId(id).price * qty, 0); }
+
+let toastTimer;
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function addToCart(id, qty) {
+  cart.set(id, (cart.get(id) || 0) + qty);
+  saveCart(); renderCart();
+  toast(t("added"));
+}
+
+function renderCart() {
+  $("cartCount").textContent = cartCount();
+  const box = $("cartItems");
+  if (!cart.size) {
+    box.innerHTML = `<div class="cart-empty"><b>${t("cartEmpty")}</b><br>${t("cartEmptyText")}</div>`;
+    $("subtotal").textContent = money(0);
+    $("subtotalRow").hidden = true;
+    $("waOrder").disabled = true;
+    return;
+  }
+  $("waOrder").disabled = false;
+  $("subtotalRow").hidden = false;
+  $("subtotal").textContent = money(cartSubtotal());
+  box.innerHTML = [...cart].map(([id, qty]) => {
+    const p = byId(id);
+    return `<div class="cart-item">
+      <img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+      <div>
+        <h4>${esc(p.title)}</h4>
+        <span class="shop-tag">${esc(p.shop)}</span>
+        <div class="cart-line">
+          <span class="qty-ctrl" role="group" aria-label="Quantity for ${esc(p.title)}">
+            <button type="button" data-dec="${id}" aria-label="Decrease quantity">−</button>
+            <output>${qty}</output>
+            <button type="button" data-inc="${id}" aria-label="Increase quantity">+</button>
+          </span>
+          <span class="line-total">${money(p.price * qty)}</span>
+        </div>
+        <button type="button" class="remove-btn" data-remove="${id}">${t("remove")}</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+$("cartItems").addEventListener("click", e => {
+  const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), rem = e.target.closest("[data-remove]");
+  if (inc) cart.set(inc.dataset.inc, cart.get(inc.dataset.inc) + 1);
+  else if (dec) {
+    const id = dec.dataset.dec, next = cart.get(id) - 1;
+    if (next <= 0) cart.delete(id); else cart.set(id, next);
+  }
+  else if (rem) cart.delete(rem.dataset.remove);
+  else return;
+  saveCart(); renderCart();
+});
+
+/* Drawer + modal open/close */
+let lastFocus = null;
+function showLayer(el) {
+  lastFocus = document.activeElement;
+  $("overlay").classList.add("open");
+  el.hidden = false;
+  requestAnimationFrame(() => el.classList.add("open"));
+  document.body.style.overflow = "hidden";
+  const focusable = el.querySelector("button, input, textarea, select, a[href]");
+  if (focusable) focusable.focus();
+}
+function hideLayers() {
+  $("overlay").classList.remove("open");
+  for (const el of [$("productModal"), $("cartDrawer")]) {
+    el.classList.remove("open");
+    el.hidden = true;
+  }
+  document.body.style.overflow = "";
+  if (lastFocus) lastFocus.focus();
+}
+$("openCart").addEventListener("click", () => { renderCart(); showLayer($("cartDrawer")); });
+$("closeCart").addEventListener("click", hideLayers);
+$("closeModal").addEventListener("click", hideLayers);
+$("overlay").addEventListener("click", hideLayers);
+document.addEventListener("keydown", e => { if (e.key === "Escape") hideLayers(); });
+
+
+/* Customer reviews (shared backend) */
+const REVIEWS_API = "https://fatima-noor-reviews.pclwaqas786.workers.dev";
+const reviewSummary = new Map();
+let selectedStars = 5;
+function starsHtml(avg) {
+  const full = Math.round(avg || 0);
+  return '<span class="stars" aria-label="' + (avg ? avg.toFixed(1) : "0") + ' out of 5 stars">' +
+    "★".repeat(full) + '<span class="off">' + "★".repeat(5 - full) + "</span></span>";
+}
+function cardStars(p) {
+  const r = reviewSummary.get(p.id);
+  if (!r || !r.count) return "";
+  return '<p class="meta">' + starsHtml(r.average) + " " + Number(r.average).toFixed(1) + " (" + r.count + " " + (r.count === 1 ? t("rating") : t("ratings")) + ")</p>";
+}
+async function loadReviewSummary() {
+  try {
+    const res = await fetch(REVIEWS_API + "/summary");
+    const data = await res.json();
+    for (const row of data.summary || []) reviewSummary.set(String(row.product_id), { count: row.count, average: row.average });
+    render();
+  } catch (e) { /* reviews are optional if API is unavailable */ }
+}
+async function loadReviews(productId) {
+  const list = $("reviewList"), summary = $("reviewSummary");
+  list.innerHTML = ""; summary.textContent = "";
+  try {
+    const res = await fetch(REVIEWS_API + "/reviews?product=" + encodeURIComponent(productId));
+    const data = await res.json();
+    if (!data.count) { summary.textContent = t("noReviews"); return; }
+    summary.innerHTML = starsHtml(data.average) + " " + Number(data.average).toFixed(1) + " · " + data.count + " " + (data.count === 1 ? t("rating") : t("ratings"));
+    list.innerHTML = data.reviews.map(r =>
+      '<div class="review-item"><b>' + esc(r.name) + '</b> ' + starsHtml(r.rating) + '<p>' + esc(r.comment) + "</p></div>").join("");
+  } catch (e) {
+    summary.textContent = t("noReviews");
+  }
+}
+function paintStars() {
+  document.querySelectorAll("#starPicker button").forEach(b =>
+    b.classList.toggle("on", Number(b.dataset.star) <= selectedStars));
+}
+$("starPicker").addEventListener("click", e => {
+  const btn = e.target.closest("[data-star]");
+  if (!btn) return;
+  selectedStars = Number(btn.dataset.star);
+  paintStars();
+});
+$("reviewForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("reviewError");
+  err.classList.remove("show");
+  try {
+    const res = await fetch(REVIEWS_API + "/reviews", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product_id: modalId,
+        name: $("reviewName").value.trim(),
+        rating: selectedStars,
+        comment: $("reviewComment").value.trim()
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "Review could not be submitted");
+    $("reviewComment").value = "";
+    toast(t("reviewThanks"));
+    await loadReviews(modalId);
+    loadReviewSummary();
+  } catch (ex) {
+    err.textContent = ex.message;
+    err.classList.add("show");
+  }
+});
+
+/* Product modal */
+let modalId = null, modalQty = 1;
+function openModal(id) {
+  const p = byId(id);
+  modalId = id; modalQty = 1;
+  $("modalQty").textContent = "1";
+  const img = $("modalImg");
+  img.onerror = () => { img.onerror = null; img.src = FALLBACK_IMG; };
+  img.src = p.image;
+  img.alt = p.title;
+  const shop = $("modalShop");
+  shop.textContent = p.shop;
+  shop.className = "shop-tag";
+  $("modalTitle").textContent = p.title;
+  $("modalMeta").textContent = [p.category, metaText(p)].filter(Boolean).join(" · ");
+  $("modalPrice").textContent = p.price.toLocaleString("en-PK");
+  $("modalDaraz").href = p.url;
+  selectedStars = 5; paintStars(); $("reviewError").classList.remove("show");
+  showLayer($("productModal"));
+  loadReviews(id);
+}
+$("modalMinus").addEventListener("click", () => { modalQty = Math.max(1, modalQty - 1); $("modalQty").textContent = modalQty; });
+$("modalPlus").addEventListener("click", () => { modalQty += 1; $("modalQty").textContent = modalQty; });
+$("modalAdd").addEventListener("click", () => {
+  if (!modalId) return;
+  addToCart(modalId, modalQty);
+  hideLayers();
+  renderCart();
+  showLayer($("cartDrawer"));
+});
+
+/* Checkout -> WhatsApp */
+$("checkoutForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const err = $("formError");
+  const name = $("custName").value.trim();
+  const phone = $("custPhone").value.trim();
+  const city = $("custCity").value.trim();
+  const address = $("custAddress").value.trim();
+  const paymentMethod = $("paymentMethod").value;
+  const problems = [];
+  if (!cart.size) problems.push("your cart is empty");
+  if (!name) problems.push("enter your name");
+  if (phone.replace(/\D/g, "").length < 10) problems.push("enter a valid phone number");
+  if (!city) problems.push("enter your city");
+  if (!address) problems.push("enter your complete address");
+  if (!paymentMethod) problems.push("select a payment method (COD, Bank Transfer, Easypaisa, or JazzCash)");
+  if (problems.length) {
+    err.textContent = "Before sending your order: " + problems.join(", ") + ".";
+    err.classList.add("show");
+    return;
+  }
+  err.classList.remove("show");
+  const lines = ["Hello! I would like to place an order with Fatima Noor Traders:", ""];
+  let n = 1;
+  for (const [id, qty] of cart) {
+    const p = byId(id);
+    lines.push(n++ + ". " + p.title);
+    lines.push("   Shop: " + p.shop + " | Qty: " + qty + " x " + money(p.price) + " = " + money(p.price * qty));
+  }
+  lines.push("", "Subtotal: " + money(cartSubtotal()), "",
+    "Name: " + name, "Phone: " + phone, "City: " + city, "Address: " + address, "Payment Method: " + paymentMethod, "",
+    "Please confirm the order, payment, and delivery details.");
+  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+});
+
+/* Store assistant bot */
+const assistantPanel = $("assistantPanel");
+let assistantStarted = false;
+function addAssistantMessage(text, products) {
+  const box = $("assistantMessages");
+  const msg = document.createElement("div");
+  msg.className = "bot-msg";
+  msg.textContent = text;
+  if (products && products.length) {
+    for (const p of products) {
+      const item = document.createElement("div");
+      item.className = "bot-product";
+      item.innerHTML = `<b>${esc(p.title)}</b><span>${money(p.price)}</span> · ${esc(p.shop)}<br><button type="button" class="bot-add" data-bot-add="${p.id}">${t("addToCart")}</button>`;
+      msg.appendChild(item);
+    }
+  }
+  box.appendChild(msg);
+  box.scrollTop = box.scrollHeight;
+}
+function addUserMessage(text) {
+  const box = $("assistantMessages");
+  const msg = document.createElement("div");
+  msg.className = "user-msg";
+  msg.textContent = text;
+  box.appendChild(msg);
+  box.scrollTop = box.scrollHeight;
+}
+function assistantReply(raw) {
+  const q = raw.toLowerCase().trim();
+  const budgetMatch = q.match(/(?:under|below|less than|max|maximum)\s*(?:pkr|rs\.?)?\s*([0-9,]+)/) || q.match(/(?:pkr|rs\.?)?\s*([0-9,]+)\s*se kam/);
+  if (budgetMatch) {
+    const budget = Number(budgetMatch[1].replace(/,/g, ""));
+    const list = PRODUCTS.filter(p => p.price <= budget).sort((a, b) => a.price - b.price).slice(0, 3);
+    if (list.length) return addAssistantMessage(currentLang === "ur" ? `PKR ${budget.toLocaleString("en-PK")} ya is se kam ke products ye hain:` : `Here are products available for PKR ${budget.toLocaleString("en-PK")} or less:`, list);
+    return addAssistantMessage(currentLang === "ur" ? `PKR ${budget.toLocaleString("en-PK")} ya is se kam ka product nahi mila. Zyada budget try karein ya WhatsApp par poochein: 03212151336.` : `I could not find a product for PKR ${budget.toLocaleString("en-PK")} or less. Please try a higher budget or contact us on WhatsApp: 03212151336.`);
+  }
+  if (/\b(hi|hello|assalam|salam)\b/.test(q)) {
+    return addAssistantMessage(t("botGreeting"));
+  }
+  if (/(order|buy|purchase|checkout|cart|kaise karun|karna hai)/.test(q)) {
+    return addAssistantMessage(t("botOrder"));
+  }
+  if (/(delivery|deliver|shipping|payment|pay|cod|cash|return|refund|warranty|exchange|details kya)/.test(q)) {
+    return addAssistantMessage(t("botDelivery"));
+  }
+  if (/(contact|phone|number|whatsapp|call)/.test(q)) {
+    return addAssistantMessage(t("botContact"));
+  }
+  if (/(categor|products do you|what do you sell|available)/.test(q)) {
+    return addAssistantMessage(t("botCategories"));
+  }
+  const stop = new Set(["the","a","an","is","are","what","price","cost","of","for","me","show","find","do","you","have","product","products","please","kitna","hai","chahiye"]);
+  const words = q.replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 2 && !stop.has(w));
+  const scored = PRODUCTS.map(p => {
+    const hay = (p.title + " " + p.category + " " + p.shop).toLowerCase();
+    return { p, score: words.reduce((sum, w) => sum + (hay.includes(w) ? 1 : 0), 0) };
+  }).filter(x => x.score > 0).sort((a, b) => b.score - a.score || a.p.price - b.p.price).slice(0, 3);
+  if (scored.length) {
+    return addAssistantMessage(t("botFound"), scored.map(x => x.p));
+  }
+  return addAssistantMessage(t("botNoMatch"));
+}
+function openAssistant() {
+  assistantPanel.hidden = false;
+  requestAnimationFrame(() => assistantPanel.classList.add("open"));
+  $("assistantBtn").setAttribute("aria-expanded", "true");
+  if (!assistantStarted) {
+    assistantStarted = true;
+    addAssistantMessage(t("botHello"));
+  }
+  $("assistantInput").focus();
+}
+function closeAssistant() {
+  assistantPanel.classList.remove("open");
+  assistantPanel.hidden = true;
+  $("assistantBtn").setAttribute("aria-expanded", "false");
+  $("assistantBtn").focus();
+}
+$("assistantBtn").addEventListener("click", () => assistantPanel.hidden ? openAssistant() : closeAssistant());
+$("assistantClose").addEventListener("click", closeAssistant);
+$("assistantForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const input = $("assistantInput");
+  const text = input.value.trim();
+  if (!text) return;
+  addUserMessage(text);
+  input.value = "";
+  setTimeout(() => assistantReply(text), 250);
+});
+document.querySelectorAll("[data-bot-question]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    addUserMessage(btn.dataset.botQuestion);
+    setTimeout(() => assistantReply(btn.dataset.botQuestion), 250);
+  });
+});
+$("assistantMessages").addEventListener("click", e => {
+  const btn = e.target.closest("[data-bot-add]");
+  if (btn) addToCart(btn.dataset.botAdd, 1);
+});
+
+loadReviewSummary();
+$("languageSelect").addEventListener("change", e => { currentLang = e.target.value; try { localStorage.setItem("fnt-lang", currentLang); } catch (err) {} applyLanguage(); });
+applyLanguage();
+</script>
+</body>
+</html>
